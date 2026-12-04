@@ -185,12 +185,3 @@ function stageRefit(game) {
   return game;
 }
 
-/** Used by the title line in shot mode; harmless in play. */
-export function shotCaption(name) {
-  return {
-    cover: 'PALE BLUE · HESPER SURVEY',
-    surface: 'PALE BLUE · SURFACE SURVEY',
-    encounter: 'PALE BLUE · DERELICT CONTACT',
-    refit: 'PALE BLUE · REFIT BAY',
-  }[name] ?? 'PALE BLUE';
-}

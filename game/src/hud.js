@@ -244,7 +244,6 @@ export function drawHeader(ctx, game) {
   });
 
   rule(ctx, 24, 86.5, 1256, 86.5, C.line);
-  rule(ctx, 24, 86.5, 24, 86.5, C.line);
 }
 
 /** The resource strip: four cells, four numbers big enough to read at a glance, two measured bars. */

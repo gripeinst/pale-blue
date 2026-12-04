@@ -66,13 +66,3 @@ export function siteUnderRover(game) {
   return nearestSite(game.surface);
 }
 
-/** Surface coordinates in sheet pixels, shared by the renderer and the input hit test. */
-export function roverPixel(game) {
-  const s = game.surface;
-  if (!s) return null;
-  const groundY = LAYOUT.plot.y + LAYOUT.plot.h - 74;
-  return {
-    x: LAYOUT.plot.x + LAYOUT.plot.w * s.roverX,
-    y: groundY,
-  };
-}

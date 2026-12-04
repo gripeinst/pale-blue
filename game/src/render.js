@@ -7,9 +7,7 @@ import { plotCourse, shipPose } from './ship.js';
 import { ENCOUNTER_CHOICES, encounterLines } from './events.js';
 import { siteProgress } from './sites.js';
 import {
-  bar,
   chip,
-  cornerTicks,
   drawBackdrop,
   drawFooter,
   drawHeader,
@@ -300,7 +298,7 @@ function drawPlanetLabel(ctx, game, planet, pos) {
   const selected = game.selected === planet.id;
   text(ctx, name, lx, ly, {
     family: FONT_MONO,
-    size: 12,
+    size: 13,
     spacing: 1.4,
     color: selected ? C.cyan : C.cream,
     align,
@@ -1007,8 +1005,8 @@ function drawEncounterPanel(ctx, game, p) {
     ctx.lineWidth = 1;
     ctx.strokeRect(rect.x + 0.5, rect.y + 0.5, rect.w - 1, rect.h - 1);
 
-    keyCap(ctx, rect.x + 12, y + 12, choice.key, { w: 22, h: 22, color: hover ? C.amber : C.cream });
-    text(ctx, choice.label, rect.x + 46, y + 29, { family: FONT_MONO, size: 14, color: hover ? C.amber : C.cream, spacing: 2 });
+    keyCap(ctx, rect.x + 12, y + 12, choice.key, { w: 24, h: 24, color: hover ? C.amber : C.cream, size: 12 });
+    text(ctx, choice.label, rect.x + 48, y + 30, { family: FONT_MONO, size: 17, color: hover ? C.amber : C.cream, spacing: 2.4 });
     text(ctx, choice.line, rect.x + 12, y + 50, { size: 11.5, color: C.dim });
     text(ctx, choice.effect, rect.x + 12, y + 65, { family: FONT_MONO, size: 9, color: C.amberDim, spacing: 0.8 });
   });
@@ -1242,7 +1240,7 @@ function drawRefitPanel(ctx, game, p) {
     ctx.strokeRect(rect.x + 0.5, rect.y + 0.5, rect.w - 1, rect.h - 1);
 
     keyCap(ctx, rect.x + 12, y + 12, String(i + 1), { w: 22, h: 22, color: owned ? C.green : C.cream });
-    text(ctx, item.name, rect.x + 46, y + 22, { family: FONT_MONO, size: 12.5, color: owned ? C.green : C.cream, spacing: 1.6 });
+    text(ctx, item.name, rect.x + 46, y + 22, { family: FONT_MONO, size: 14, color: owned ? C.green : C.cream, spacing: 1.6 });
     text(ctx, item.effect, rect.x + 46, y + 38, { family: FONT_MONO, size: 9, color: C.muted, spacing: 1 });
     text(ctx, owned ? 'INSTALLED' : `${item.cost} SAMPLES`, rect.x + 12, y + 62, {
       family: FONT_MONO,
@@ -1597,14 +1595,14 @@ function drawPylon(ctx, game, site, groundY) {
   // Ground label.
   text(ctx, `SITE ${site.number}`, x, groundY + 22, {
     family: FONT_MONO,
-    size: 10,
+    size: 11,
     color: resolved ? C.green : near ? C.amber : C.dim,
     spacing: 1.2,
     align: 'center',
   });
   text(ctx, site.name.toUpperCase(), x, groundY + 34, {
     family: FONT_MONO,
-    size: 8,
+    size: 9,
     color: resolved ? 'rgba(168,192,138,0.7)' : C.muted,
     spacing: 1,
     align: 'center',

@@ -86,7 +86,6 @@ export function advanceTransit(game, dt) {
   game.visited[tr.toId] = true;
   const planet = game.planetById(tr.toId);
   addEntry(game, `ARRIVAL — ${planet.name}, ${planet.kind}${first ? ' · first contact' : ''}`);
-  game.lastArrival = tr.toId;
   if (game.onArrive) game.onArrive(tr.toId);
   return true;
 }

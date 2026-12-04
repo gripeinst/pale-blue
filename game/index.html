@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pale Blue — a 1970s deep-space survey</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #070a10;
+      color: #ece4cf;
+      font-family: system-ui, "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+    #frame {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    canvas {
+      display: block;
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.9);
+    }
+    /* The status line is for screen readers only: the canvas is the game. */
+    #status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="frame">
+    <canvas id="screen" width="1280" height="720"
+      aria-label="Pale Blue: the survey ship Meridian plots a course across the Hesper system"></canvas>
+  </div>
+  <p id="status" aria-live="polite">Pale Blue — Hesper survey. Click a world, burn, scan, land a rover, decode the beacon.</p>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

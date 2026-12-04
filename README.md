@@ -8,14 +8,14 @@ A 1970s deep-space survey game: burn fuel, scan worlds, land a rover, recover th
 
 ## Play
 
-Serve `game/` with any static server and open the page:
+Serve `game/` with any static server and open the page. The repository carries a small Node server, so Node is all it needs:
 
 ```sh
-python -m http.server 8080 -d game
-# then open http://localhost:8080
+node serve.mjs          # http://localhost:8080
+node serve.mjs 8090     # or another port
 ```
 
-No build step, no libraries, no network: every module is a file under `game/src/`.
+`python -m http.server 8080 -d game` works too. No build step, no libraries, no network: every module is a file under `game/src/`.
 
 ## The loop
 

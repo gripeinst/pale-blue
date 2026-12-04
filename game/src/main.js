@@ -234,12 +234,18 @@ let game = createGame(seed);
 const keys = { left: false, right: false };
 
 function fitCanvas() {
+  // The design is a 1280x720 sheet, but the backing store follows the size the window actually shows
+  // and the display's pixel ratio: text and hairlines then rasterise at the screen's own resolution
+  // instead of being stretched up from 720p. The logical coordinates never change.
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = Math.round(WIDTH * dpr);
-  canvas.height = Math.round(HEIGHT * dpr);
-  const s = Math.min(window.innerWidth / WIDTH, window.innerHeight / HEIGHT);
-  canvas.style.width = `${Math.max(320, Math.floor(WIDTH * s))}px`;
-  canvas.style.height = `${Math.max(180, Math.floor(HEIGHT * s))}px`;
+  const fit = Math.min(window.innerWidth / WIDTH, window.innerHeight / HEIGHT);
+  const cssW = Math.max(320, Math.floor(WIDTH * fit));
+  const cssH = Math.max(180, Math.floor(HEIGHT * fit));
+  const renderScale = Math.min(3, Math.max(0.5, fit * dpr));
+  canvas.width = Math.round(WIDTH * renderScale);
+  canvas.height = Math.round(HEIGHT * renderScale);
+  canvas.style.width = `${cssW}px`;
+  canvas.style.height = `${cssH}px`;
 }
 
 function paint() {
